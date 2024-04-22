@@ -58,4 +58,25 @@ router.get('/genres', async (req, res) => {
   }
 });
 
+router.get('/movies/:genre', async (req, res) => {
+  const genre = req.params.genre;
+  try {
+      const movies = await Movie.aggregate([
+          { $unwind: '$genres' },
+          { $match: { genres: genre } },
+          {
+              $group: {
+                  _id: '$genres',
+                  titles: { $push: { title: '$title', poster: '$thumbnail' } }
+              }
+          },
+          { $sort: { _id: 1 } }
+      ]);
+      res.json(movies);
+  } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
 module.exports = router;
