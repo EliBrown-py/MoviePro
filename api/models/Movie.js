@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const movieSchema = new mongoose.Schema({
+  _id: mongoose.Schema.Types.ObjectId,
   title: {
     type: String,
     required: true
@@ -27,15 +28,15 @@ const movieSchema = new mongoose.Schema({
   },
   thumbnail: {
     type: String,
-    required: true
+    required: false
   },
   thumbnail_width: {
     type: Number,
-    required: true
+    required: false
   },
   thumbnail_height: {
     type: Number,
-    required: true
+    required: false
   }
 });
 
