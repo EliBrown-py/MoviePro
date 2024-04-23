@@ -1,0 +1,17 @@
+#movie-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .movie-thumbnail {
+    width: 300px; 
+    height: auto;
+  }
+  
+  .movie-details {
+    flex: 1; 
+  }
+  
+  
+  
