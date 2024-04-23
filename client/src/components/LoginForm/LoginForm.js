@@ -54,7 +54,7 @@ export default function LoginForm() {
 
     return (
         <div className="form-container">
-            <label>Login to MoviePro</label>
+            <label>Login</label>
             <form method="post" onSubmit={handleSubmit}>
                 <input 
                     type="text"
@@ -72,7 +72,10 @@ export default function LoginForm() {
                     onChange={handleChange}
                 />
                 <br/>
-                <input type="submit" value="Log In" />
+                <div className = "submit-container">
+                    <input type="submit" value="Log In" />
+                </div>
+                
             </form>
         </div>
     );

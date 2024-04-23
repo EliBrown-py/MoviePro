@@ -58,25 +58,46 @@ router.get('/genres', async (req, res) => {
   }
 });
 
-router.get('/movies/:genre', async (req, res) => {
-  const genre = req.params.genre;
+// GET all movies with search query
+router.get('/movies', async (req, res) => {
   try {
-      const movies = await Movie.aggregate([
-          { $unwind: '$genres' },
-          { $match: { genres: genre } },
-          {
-              $group: {
-                  _id: '$genres',
-                  titles: { $push: { title: '$title', poster: '$thumbnail' } }
-              }
-          },
-          { $sort: { _id: 1 } }
-      ]);
-      res.json(movies);
+    const searchQuery = req.query.q;
+    let movies;
+
+    if (searchQuery) {
+      // Filter movies by search query
+      movies = await Movie.find({ $text: { $search: searchQuery } });
+    } else {
+      // Get all movies if no search query is provided
+      movies = await Movie.find();
+    }
+
+    res.json(movies);
   } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: 'Internal Server Error' });
+    console.error('Error fetching all movies with search query:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
   }
 });
+
+
+// GET a movie by ID
+router.get('/movies/:id', async (req, res) => {
+  try {
+    const movieId = req.params.id;
+    const movie = await Movie.findOne({ _id: movieId });
+
+    // Check if movie exists
+    if (!movie) {
+      return res.status(404).json({ error: 'Movie not found' });
+    }
+
+    res.json(movie); 
+  } catch (error) {
+    console.error('Error fetching movie by ID:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+
 
 module.exports = router;

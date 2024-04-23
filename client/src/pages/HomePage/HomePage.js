@@ -1,25 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { Card, CardGroup } from 'react-bootstrap';
 import axios from 'axios';
+import MovieCard from '../../components/MovieCard/MovieCard';
+import './HomePage.css';
 
 function Homepage() {
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    const getRandomMovies = async () => {
-        setLoading(true);
-        try {
-            const response = await axios.get(`http://localhost:8080/api/v1/random-movies`);
-            setMovies(response.data);
-        } catch (error) {
-            console.error('Error fetching movies:', error);
-        }
-        setLoading(false);
-    };
-
     useEffect(() => {
+        const getRandomMovies = async () => {
+            setLoading(true);
+            try {
+                const response = await axios.get(`http://localhost:8080/api/v1/random-movies`);
+                setMovies(response.data);
+            } catch (error) {
+                console.error('Error fetching movies:', error);
+            }
+            setLoading(false);
+        };
         getRandomMovies();
-    }, []); // Empty dependency array to run only once
+        console.log(movies)
+    }, []); 
 
     return (
         <div className="container">
@@ -27,18 +28,17 @@ function Homepage() {
             {loading ? (
                 <p>Loading...</p>
             ) : (
-                <CardGroup>
-                    {movies.map(movie => (
-                        <Card key={movie._id} style={{ width: '18rem' }}>
-                            <Card.Img variant="top" src={movie.thumbnail} alt={movie.title} />
-                            <Card.Body>
-                                <Card.Title>{movie.title}</Card.Title>
-                                <Card.Text>Released: {movie.year}</Card.Text>
-                                <Card.Text>{movie.extract}</Card.Text>
-                            </Card.Body>
-                        </Card>
-                    ))}
-                </CardGroup>
+                <div className="card-deck">
+                    <div className="d-flex flex-wrap justify-content-center">
+                        {movies.map((movie) => (
+                            <div className="col" key={movie._id}>
+                                <MovieCard
+                                    movie={movie} // Pass the movie object as a prop
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
             )}
         </div>
     );

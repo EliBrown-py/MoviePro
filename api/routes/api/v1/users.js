@@ -8,6 +8,7 @@ router.post('/login',
     passport.authenticate('login', { session: false }),
     (req, res) => {
         const payload = {
+            name: req.user.name,
             username: req.user.username
         };
         const token = jwt.sign(payload, process.env.TOP_SECRET_KEY, { expiresIn: '1d' }); 

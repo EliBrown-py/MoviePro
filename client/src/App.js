@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
+import Header from './components/Header/Header';
+import Navigation from './components/Navigation/Navigation';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import LoginPage from './pages/LoginPage/LoginPage';
 import Homepage from './pages/HomePage/HomePage'; 
+import ProfilePage from './pages/ProfilePage/ProfilePage';
+import MovieDetails from './pages/MovieDetails/MovieDetails';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -27,13 +32,17 @@ function App() {
 
   return (
     <div className="App">
+      
       <Router>
+      <Navigation/>
         <Routes>
           {/* Route for login page */}
           <Route path="/login" element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} />
 
           {/* Route for homepage */}
           <Route path="/" element={<Homepage />} />
+          <Route path='/movies/:id' element={<MovieDetails />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Routes>
       </Router>
     </div>
