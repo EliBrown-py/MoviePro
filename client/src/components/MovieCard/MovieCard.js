@@ -9,14 +9,14 @@ const MovieCard = ({ movie }) => {
 
     return (
         <div className="movie-card">
-            <Card style={{ width: '18rem', margin: '10px' }}>
+            <Card className = "bootstrap-card bg-dark text-white"style={{ width: '18rem', margin: '10px' }}>
                 <div className="thumbnail-wrapper">
                     <Card.Img src={thumbnailUrl} alt={movie.title} className="thumbnail" />
                 </div>
-                <Card.Body>
+                <Card.Body className = "card-body">
                     <Card.Title>{movie.title}</Card.Title>
                     <Card.Text>Released Year: {movie.year}</Card.Text>
-                    <Button variant="primary" as={Link} to={`/movies/${movie._id}`}>View Details</Button>
+                    <Button variant="btn btn-danger" as={Link} to={`/movies/${movie._id}`}>View Details</Button>
                 </Card.Body>
             </Card>
         </div>

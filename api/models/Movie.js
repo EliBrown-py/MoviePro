@@ -1,7 +1,11 @@
 const mongoose = require('mongoose');
 
 const movieSchema = new mongoose.Schema({
+<<<<<<< HEAD
 
+=======
+  _id: mongoose.Schema.Types.ObjectId,
+>>>>>>> upstream/main
   title: {
     type: String,
     required: true
@@ -28,6 +32,7 @@ const movieSchema = new mongoose.Schema({
   },
   thumbnail: {
     type: String,
+<<<<<<< HEAD
     required: true
   },
   thumbnail_width: {
@@ -37,6 +42,17 @@ const movieSchema = new mongoose.Schema({
   thumbnail_height: {
     type: Number,
     required: true
+=======
+    required: false
+  },
+  thumbnail_width: {
+    type: Number,
+    required: false
+  },
+  thumbnail_height: {
+    type: Number,
+    required: false
+>>>>>>> upstream/main
   }
 });
 

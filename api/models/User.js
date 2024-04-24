@@ -4,6 +4,16 @@ const bcrypt = require('bcrypt');
 const Schema = mongoose.Schema;
 
 const UserSchema = new Schema({
+<<<<<<< HEAD
+=======
+    name: {
+        type: {
+            first: String,
+            last: String
+        },
+        required: true
+    },
+>>>>>>> upstream/main
     username: {
         type: String,
         required: true,

@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-//import { APIURLContext } from 'contexts/APIURLContext';
-import './Moviedetails.css';
 import { Button } from 'react-bootstrap';
 import images from '../../components/images/noimage.jpeg';
+import './MovieDetails.css';
 
 function MovieDetails() {
     const { id } = useParams();
-    //const apiUrl = useContext(APIURLContext);
     const [movie, setMovie] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -25,31 +23,29 @@ function MovieDetails() {
         };
 
         fetchMovie();
-        //hi
     }, [id]);
 
     return (
-
-        
-        <div className="container">
+        <div className="movie-detail-container">
             {loading ? (
                 <p>Loading...</p>
             ) : (
-                <>
-                    <img src={movie.thumbnail || images} alt={movie.title} className="movie-thumbnail" />
+                <div className="movie-container">
+                    <div className="movie-thumbnail-container">
+                        <img src={movie.thumbnail || images} alt={movie.title} className="movie-thumbnail" />
+                    </div>
                     <div className="movie-details">
                         <h1>{movie.title}</h1>
                         <p><strong>Year Released:</strong> {movie.year}</p>
                         <p><strong>Genres:</strong> {movie.genres.join(', ')}</p>
                         <p><strong>Cast:</strong> {movie.cast.join(', ')}</p>
                         <p>{movie.extract}</p>
-                       
+                        <div className="button-container">
+                            <Button variant="btn btn-danger">Add to Watchlist</Button>
+                        </div>
                     </div>
-                </>
+                </div>
             )}
-             <div className="button-container">
-                <Button variant="primary">Watchlist</Button>
-            </div>
         </div>
     );
 }
