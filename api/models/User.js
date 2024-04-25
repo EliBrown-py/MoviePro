@@ -1,11 +1,10 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
-
 const Schema = mongoose.Schema;
 
+
 const UserSchema = new Schema({
-<<<<<<< HEAD
-=======
+
     name: {
         type: {
             first: String,
@@ -13,7 +12,11 @@ const UserSchema = new Schema({
         },
         required: true
     },
->>>>>>> upstream/main
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
     username: {
         type: String,
         required: true,

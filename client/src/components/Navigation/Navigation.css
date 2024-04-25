@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-.navbar {
-    margin-bottom: 20px;
-=======
 .navbar {
     margin-bottom: 20px;
     height: 50px;
@@ -12,5 +8,4 @@
 .navbar-brand {
     font-weight: bold;
     color: red;
->>>>>>> upstream/main
   }

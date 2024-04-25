@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import MovieCard from '../../components/MovieCard/MovieCard';
+import SearchBar from '../../components/SearchBar/SearchBar';
 
 function Homepage() {
     const [movies, setMovies] = useState([]);
@@ -32,7 +33,7 @@ function Homepage() {
                         {movies.map((movie) => (
                             <div className="col" key={movie._id}>
                                 <MovieCard
-                                    movie={movie} // Pass the movie object as a prop
+                                    movie={movie} 
                                 />
                             </div>
                         ))}
