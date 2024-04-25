@@ -6,6 +6,8 @@ import images from '../images/noimage.jpeg'
 
 const MovieCard = ({ movie }) => {
     const thumbnailUrl = movie.thumbnail ? movie.thumbnail : images;
+    const firstGenre = movie.genres && movie.genres.length > 0 ? movie.genres[0] : '';
+
 
     return (
         <div className="movie-card">
@@ -16,6 +18,7 @@ const MovieCard = ({ movie }) => {
                 <Card.Body className = "card-body">
                     <Card.Title>{movie.title}</Card.Title>
                     <Card.Text>Released Year: {movie.year}</Card.Text>
+                    <Card.Text>Genre: {firstGenre}</Card.Text>
                     <Button variant="btn btn-danger" as={Link} to={`/movies/${movie._id}`}>View Details</Button>
                 </Card.Body>
             </Card>

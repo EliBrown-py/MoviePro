@@ -8,6 +8,7 @@ import Homepage from './pages/HomePage/HomePage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import MovieDetails from './pages/MovieDetails/MovieDetails';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import RegistrationPage from './pages/RegistrationPage/RegistrationPage';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -38,7 +39,7 @@ function App() {
         <Routes>
           {/* Route for login page */}
           <Route path="/login" element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} />
-
+          <Route path="/register" element={<RegistrationPage setIsLoggedIn={setIsLoggedIn} />} />
           {/* Route for homepage */}
           <Route path="/" element={<Homepage />} />
           <Route path='/movies/:id' element={<MovieDetails />} />

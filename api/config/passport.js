@@ -8,14 +8,14 @@ const ExtractJWT = require('passport-jwt').ExtractJwt;
 
 // HELPER FUNCTIONS
 
-let createUser = async(username, password, cb) => {
-    try{
-        const user = await UserModel.create({username, password});
-        return cb(null, user);
-    } catch(err){
-        cb(err);
-    }
-}
+// let createUser = async(username, password, cb) => {
+//     try{
+//         const user = await UserModel.create({username, password});
+//         return cb(null, user);
+//     } catch(err){
+//         cb(err);
+//     }
+// }
 
 let authenticateLogin = async(username, password, cb) => {
     UserModel.findOne({username})
@@ -46,15 +46,17 @@ let getUserFromToken = async (token, cb) => {
 // MIDDLEWARE
 
 // Local strategy for registering a user
-passport.use(
-    'register', new localStrategy(
-        {
-            usernameField: 'username',
-            passwordField: 'password'
-        },
-        createUser
-    )
-);
+// passport.use(
+//     'register', 
+    
+//     new localStrategy(
+//         {
+//             usernameField: 'username',
+//             passwordField: 'password'
+//         },
+//         createUser
+//     )
+// );
 
 
 // Local strategy for logging in a user

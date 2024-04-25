@@ -1,10 +1,10 @@
 require('dotenv').config();
 require('app-module-path').addPath(__dirname);
 
-var express = require('express');
-var path = require('path');
-var cookieParser = require('cookie-parser');
-var logger = require('morgan');
+const express = require('express');
+const path = require('path');
+const cookieParser = require('cookie-parser');
+const logger = require('morgan');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit')
@@ -51,7 +51,7 @@ if(process.env.NODE_ENV === 'production'){
 } else {
     app.use(cors());
 }
-app.use(cors());
+
 
 app.use('/api/v1/', apiRouter)
 app.use('/api/v1/users', userRouter);

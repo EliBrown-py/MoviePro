@@ -58,28 +58,6 @@ router.get('/genres', async (req, res) => {
   }
 });
 
-// GET all movies with search query
-router.get('/movies', async (req, res) => {
-  try {
-    const searchQuery = req.query.q;
-    let movies;
-
-    if (searchQuery) {
-      // Filter movies by search query
-      movies = await Movie.find({ $text: { $search: searchQuery } });
-    } else {
-      // Get all movies if no search query is provided
-      movies = await Movie.find();
-    }
-
-    res.json(movies);
-  } catch (error) {
-    console.error('Error fetching all movies with search query:', error);
-    res.status(500).json({ error: 'Internal Server Error' });
-  }
-});
-
-
 // GET a movie by ID
 router.get('/movies/:id', async (req, res) => {
   try {
@@ -98,6 +76,4 @@ router.get('/movies/:id', async (req, res) => {
   }
 });
 
-
-
-module.exports = router;
+module.exports = router

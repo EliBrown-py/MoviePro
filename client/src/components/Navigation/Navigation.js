@@ -17,8 +17,9 @@ const Navigation = () => {
           />
         </Navbar.Brand>
         <Nav className="ml-auto">
+        <Nav.Link as={RouterLink} to="/register">Register</Nav.Link>
           <Nav.Link as={RouterLink} to="/login">Login</Nav.Link>
-          <Nav.Link as={RouterLink} to="/register">Profile</Nav.Link>
+          <Nav.Link as={RouterLink} to="/profile">Profile</Nav.Link>
         </Nav>
       </Container>
     </Navbar>
