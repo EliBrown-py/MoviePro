@@ -24,8 +24,7 @@ const UserSchema = new Schema({
     password: {
         type: String,
         required: true
-    },
-    watchlist: [{ type: Schema.Types.ObjectId, ref: 'Movie' }]
+    }
 });
 
 UserSchema.pre('save', async function(next){

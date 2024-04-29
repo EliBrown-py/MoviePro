@@ -24,6 +24,7 @@ router.post('/register', async (req, res) => {
 
         // Prepare user data as a JSON object
         const userData = JSON.stringify({
+            
             email_address: email,
             user_name: name
         });
@@ -46,8 +47,10 @@ router.post('/register', async (req, res) => {
         await publishMessage(pubsub_topic, userData);
 
         // Create a new user document using the UserModel schema
-        const newUser = await UserModel.create({ name, email, username, password });
-
+        const newUser = new UserModel({ _id: new mongoose.Types.ObjectId(), name, email, username, password });
+        
+        await newUser.save();
+        
         // Send a success response
         res.status(201).json({ message: 'Registration successful', user: newUser });
     } catch (error) {
