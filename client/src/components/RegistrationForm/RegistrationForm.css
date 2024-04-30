@@ -1,4 +1,4 @@
-.form-container {
+.registration-form-container {
    width: 420px;
    background: transparent;
    color: #ffff;
@@ -8,7 +8,7 @@
    box-shadow: 0 0 10px rgba(0, 0, 0, 0.54);
 }
 
-.form-container label {
+.registration-form-container label {
    display: block;
    margin-bottom: 20px;
    font-size: 24px;
@@ -16,24 +16,24 @@
    text-align: center;
 }
 
-.form-container form input::placeholder {
+.registration-form-container form input::placeholder {
    color: white;
 }
 
-.form-container form input[type="text"],
-.form-container form input[type="email"],
-.form-container form input[type="password"] {
+.registration-form-container form input[type="text"],
+.registration-form-container form input[type="email"],
+.registration-form-container form input[type="password"] {
    width: 100%;
    height: 40px;
    background: transparent;
    color: white;
    border: 1px solid white;
    border-radius: 20px;
-   padding: 10px;
+   padding: 20px 45px 20px 20px;
    margin-bottom: 20px;
 }
 
-.form-container form input[type="submit"] {
+.registration-form-container form input[type="submit"] {
    width: 100%;
    height: 40px;
    background: rgb(246, 59, 59);

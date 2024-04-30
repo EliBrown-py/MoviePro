@@ -50,7 +50,7 @@ export default function RegistrationForm() {
     }
 
     return (
-        <div className="form-container">
+        <div className="registration-form-container">
             <label>Register</label>
             <form method="post" onSubmit={handleSubmit}>
                 <input 

@@ -15,23 +15,6 @@ router.get('/', (req, res) => {
 });
 
 
-
-// router.post('/register', async (req, res) => {
-//     try {
-//         const { name, email, username, password } = req.body;
-
-//         // Create a new user document using the UserModel schema
-//         const newUser = await UserModel.create({ name, email, username, password });
-
-//         // Send a success response
-//         res.status(201).json({ message: 'Registration successful', user: newUser });
-//     } catch (error) {
-//         // If an error occurs, send an error response
-//         console.error(error);
-//         res.status(500).json({ message: 'Registration failed, fill required fields', error: error.message });
-//     }
-// });
-
 router.post('/register', async (req, res) => {
     try {
         const { name, email, username, password } = req.body;
@@ -41,6 +24,7 @@ router.post('/register', async (req, res) => {
 
         // Prepare user data as a JSON object
         const userData = JSON.stringify({
+            
             email_address: email,
             user_name: name
         });
@@ -63,8 +47,10 @@ router.post('/register', async (req, res) => {
         await publishMessage(pubsub_topic, userData);
 
         // Create a new user document using the UserModel schema
-        const newUser = await UserModel.create({ name, email, username, password });
-
+        const newUser = new UserModel({ _id: new mongoose.Types.ObjectId(), name, email, username, password });
+        
+        await newUser.save();
+        
         // Send a success response
         res.status(201).json({ message: 'Registration successful', user: newUser });
     } catch (error) {
@@ -79,6 +65,7 @@ router.post('/login',
     passport.authenticate('login', { session: false }),
     (req, res) => {
         const payload = {
+            _id: req.user.id,
             name: req.user.name,
             username: req.user.username
         };

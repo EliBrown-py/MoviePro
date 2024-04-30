@@ -19,7 +19,10 @@ function Homepage() {
             setLoading(false);
         };
         getRandomMovies();
+<<<<<<< HEAD
         console.log(movies)
+=======
+>>>>>>> upstream2/master
     }, []); 
 
     return (

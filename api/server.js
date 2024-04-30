@@ -12,6 +12,7 @@ const rateLimit = require('express-rate-limit')
 // Routers
 const apiRouter = require('./routes/api/v1/index');
 const userRouter = require('./routes/api/v1/users');
+const watchlistRouter = require('./routes/api/v1/watchlist');
 
 // App initialization
 const app = express();
@@ -55,5 +56,6 @@ if(process.env.NODE_ENV === 'production'){
 
 app.use('/api/v1/', apiRouter)
 app.use('/api/v1/users', userRouter);
+app.use('/api/v1/watchlist', watchlistRouter);
 
 module.exports = app;

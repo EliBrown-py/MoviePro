@@ -53,7 +53,7 @@ export default function LoginForm() {
     }
 
     return (
-        <div className="form-container">
+        <div className="login-form-container">
             <label>Login</label>
             <form method="post" onSubmit={handleSubmit}>
                 <input 

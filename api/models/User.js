@@ -2,9 +2,8 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 const Schema = mongoose.Schema;
 
-
 const UserSchema = new Schema({
-
+    _id: mongoose.Schema.Types.ObjectId,
     name: {
         type: {
             first: String,
@@ -26,7 +25,7 @@ const UserSchema = new Schema({
         type: String,
         required: true
     }
-})
+});
 
 UserSchema.pre('save', async function(next){
     const user = this;

@@ -1,6 +1,6 @@
 
 
-.form-container {
+.login-form-container {
    width: 420px;
    background: transparent;
    color: #ffff;
@@ -10,7 +10,7 @@
    box-shadow: 0 0 10px rgba(0, 0, 0, 0.54);
   }
   
-  .form-container label {
+  .login-form-container label {
     display: flex;
     flex-direction: column;
     margin: 30px;
@@ -20,12 +20,12 @@
   }
 
 
-  .form-container form input::placeholder{
+  .login-form-container form input::placeholder{
     color: white;
   }
   
-  .form-container form input[type="text"],
-  .form-container form input[type="password"] {
+  .login-form-container form input[type="text"],
+  .login-form-container form input[type="password"] {
     display: flex;
     align-items: center;
     margin: auto;
@@ -42,7 +42,7 @@
   }
 
  
-  .form-container form input[type="submit"] {
+  .login-form-container form input[type="submit"] {
     width: 100%;
     height: 45px;
     background: rgb(246, 59, 59);
