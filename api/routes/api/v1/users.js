@@ -19,12 +19,16 @@ router.post('/register', async (req, res) => {
     try {
         const { name, email, username, password } = req.body;
 
+        // Create a new user document using the UserModel schema
+        const newUser = new UserModel({ _id: new mongoose.Types.ObjectId(), name, email, username, password });
+        
+        await newUser.save();
+
         // Set the Pub/Sub topic name
         const pubsub_topic = "movie_app_signup";
 
         // Prepare user data as a JSON object
         const userData = JSON.stringify({
-            
             email_address: email,
             user_name: name
         });
@@ -45,20 +49,16 @@ router.post('/register', async (req, res) => {
 
         // Publish the message to the Pub/Sub topic
         await publishMessage(pubsub_topic, userData);
-
-        // Create a new user document using the UserModel schema
-        const newUser = new UserModel({ _id: new mongoose.Types.ObjectId(), name, email, username, password });
-        
-        await newUser.save();
         
         // Send a success response
         res.status(201).json({ message: 'Registration successful', user: newUser });
     } catch (error) {
         // If an error occurs, send an error response
         console.error(error);
-        res.status(500).json({ message: 'Registration failed', error: error.message });
+        res.status(500).json({ message: 'Registration failed, check details', error: error.message });
     }
 });
+
 
 
 router.post('/login',

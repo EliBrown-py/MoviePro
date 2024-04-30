@@ -4,3 +4,10 @@
     font-weight: 700;
     color: rgb(254, 254, 254);
 }
+
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px; 
+  }

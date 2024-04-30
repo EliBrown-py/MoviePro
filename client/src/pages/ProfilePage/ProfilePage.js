@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Navigate } from 'react-router-dom';
 import useToken from '../../hooks/useToken';
 import axios from 'axios';
 import { jwtDecode as jwt_decode } from 'jwt-decode';
 import MovieCard from '../../components/MovieCard/MovieCard';
 import './ProfilePage.css';
+import { APIURLContext } from '../../contexts/APIURLContext';
+
 
 export default function ProfilePage() {
     const { token, setToken } = useToken();
@@ -12,6 +14,7 @@ export default function ProfilePage() {
     const [viewMode, setViewMode] = useState('watchlist'); // Default to 'watchlist'
     const [watchlist, setWatchlist] = useState([]);
     const [loading, setLoading] = useState(true);
+    const apiUrl = useContext(APIURLContext);
 
     useEffect(() => {
         const fetchUserProfile = async () => {
@@ -29,12 +32,12 @@ export default function ProfilePage() {
                 setUser({ firstName: name.first, lastName: name.last, username });
 
                 // Fetch user's watchlist IDs
-                const response = await axios.get(`http://localhost:8080/api/v1/watchlist/${decodedToken._id}`);
+                const response = await axios.get(`${apiUrl}/watchlist/${decodedToken._id}`);
                 const movieIds = response.data.movies;
 
                 // Fetch details of each movie in the watchlist
                 const movieDetailsPromises = movieIds.map(async (movieId) => {
-                    const movieResponse = await axios.get(`http://localhost:8080/api/v1/movies/${movieId}`);
+                    const movieResponse = await axios.get(`${apiUrl}/movies/${movieId}`);
                     return movieResponse.data;
                 });
 
@@ -49,7 +52,7 @@ export default function ProfilePage() {
         };
 
         fetchUserProfile();
-    }, []);
+    }, [apiUrl]);
 
     // If there isn't a token set, redirect the user to the login page
     if (!token) {
@@ -66,6 +69,7 @@ export default function ProfilePage() {
         setViewMode(mode);
     };
     return (
+        <div className='container'>
         <div className="profile-container">
             {user && (
                 <div>
@@ -83,8 +87,10 @@ export default function ProfilePage() {
                         >
                             View Account Information
                         </button>
+                        <button className = "logout-button" onClick={handleLogout}>Logout</button>
                     </div>
-                    <button className = "logout-button" onClick={handleLogout}>Logout</button>
+                    
+                  
                     {viewMode === 'watchlist' && (
                         <div>
                             <h2>Your Watchlist</h2>
@@ -117,6 +123,7 @@ export default function ProfilePage() {
                     )}
                 </div>
             )}
+        </div>
         </div>
     );
 }

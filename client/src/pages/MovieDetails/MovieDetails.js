@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import { Button, Modal } from 'react-bootstrap';
 import images from '../../components/images/noimage.jpeg';
 import './MovieDetails.css';
 import { jwtDecode as jwt_decode } from 'jwt-decode';
+import { APIURLContext } from '../../contexts/APIURLContext';
 
 function MovieDetails() {
     const { id } = useParams();
@@ -13,12 +14,14 @@ function MovieDetails() {
     const [modalMessage, setModalMessage] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [isInWatchlist, setIsInWatchlist] = useState(false); // New state to track if the movie is in the watchlist
+    const apiURL = useContext(APIURLContext); 
+
 
     useEffect(() => {
         const fetchMovie = async () => {
             setLoading(true);
             try {
-                const response = await axios.get(`http://localhost:8080/api/v1/movies/${id}`);
+                const response = await axios.get(`${apiURL}/movies/${id}`);
                 setMovie(response.data);
 
                 // Check if the movie is in the user's watchlist
@@ -27,7 +30,7 @@ function MovieDetails() {
                 if (accessToken) {
                     const decodedToken = jwt_decode(accessToken);
                     const userId = decodedToken._id;
-                    const watchlistResponse = await axios.get(`http://localhost:8080/api/v1/watchlist/${userId}`);
+                    const watchlistResponse = await axios.get(`${apiURL}/watchlist/${userId}`);
                     const watchlistMovieIds = watchlistResponse.data.movies;
                    setIsInWatchlist(watchlistMovieIds.includes(id)); // Check if the movie ID is in the watchlist
                 }
@@ -41,7 +44,7 @@ function MovieDetails() {
         };
 
         fetchMovie();
-    }, [id]);
+    }, [id, apiURL]);
 
     const handleAddToWatchlist = async () => {
         try {
@@ -56,7 +59,7 @@ function MovieDetails() {
             const username = decodedToken.username
 
             // Make a request to add movie to watchlist using the extracted user ID
-            await axios.post(`http://localhost:8080/api/v1/watchlist/${userId}/add`, {
+            await axios.post(`${apiURL}/watchlist/${userId}/add`, {
                 movieId: id,
                 username: username
             });
@@ -81,7 +84,7 @@ function MovieDetails() {
             const userId = decodedToken._id;
     
             // Make a request to remove movie from watchlist
-            await axios.delete(`http://localhost:8080/api/v1/watchlist/${userId}/remove/${id}`);
+            await axios.delete(`${apiURL}/watchlist/${userId}/remove/${id}`);
     
             // Update state to reflect that the movie is not in the watchlist anymore
             setIsInWatchlist(false);
@@ -94,7 +97,7 @@ function MovieDetails() {
     
 
     return (
-        <div className="movie-detail-container">
+        <div className="container">
             {loading ? (
                 <p>Loading...</p>
             ) : (
@@ -115,6 +118,7 @@ function MovieDetails() {
                                 <Button variant="btn btn-danger" onClick={handleAddToWatchlist}>Add to Watchlist</Button>
                             )}
                         </div>
+                        <br></br>
                     </div>
                 </div>
             )}

@@ -30,6 +30,8 @@ export default function RegistrationForm() {
     const handleSubmit = async (event) => {
         event.preventDefault();
         // Create an object that contains the registration data entered by the user
+        localStorage.removeItem('accessToken');
+
         let registrationData = {
             name: {
                 first: inputs.first,
@@ -42,7 +44,7 @@ export default function RegistrationForm() {
 
         const registrationResponse = await registerUser(registrationData);
         if (registrationResponse === null) {
-            alert("Registration failed. Please try again.");
+            alert("Registration failed. Please check details.");
         } else {
             console.log("Registration successful!");
             navigate('/login'); // Redirect to login page after successful registration

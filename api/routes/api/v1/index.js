@@ -27,11 +27,25 @@ router.get('/movies/random', async (req, res) => {
 
 router.get('/random-movies', async (req, res) => {
   try {
-    // Execute the MongoDB aggregation query
-    const movies = await Movie.aggregate([
+    // Get the genre query parameter from the request
+    const genre = req.query.genre;
+
+    // Construct the MongoDB aggregation pipeline based on the genre parameter
+    const pipeline = [];
+
+    // Match movies that have the specified genre
+    if (genre) {
+      pipeline.push({ $match: { genres: genre } });
+    }
+
+    // Add aggregation stages to sample and sort the movies
+    pipeline.push(
       { $sample: { size: 25 } },
-      { $sort: { "year": -1 } }
-    ]);
+      { $sort: { year: -1 } }
+    );
+
+    // Execute the MongoDB aggregation query
+    const movies = await Movie.aggregate(pipeline);
 
     // Send the result back as a response
     res.json(movies);

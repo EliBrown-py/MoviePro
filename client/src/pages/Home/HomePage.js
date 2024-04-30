@@ -1,17 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import MovieCard from '../../components/MovieCard/MovieCard';
-import SearchBar from '../../components/SearchBar/SearchBar';
+//import SearchBar from '../../components/SearchBar/SearchBar';
+import { APIURLContext } from '../../contexts/APIURLContext';
 
 function Homepage() {
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
+    const apiURL = useContext(APIURLContext)
 
     useEffect(() => {
         const getRandomMovies = async () => {
             setLoading(true);
             try {
-                const response = await axios.get(`http://localhost:8080/api/v1/random-movies`);
+                const response = await axios.get(`${apiURL}/random-movies`);
                 setMovies(response.data);
             } catch (error) {
                 console.error('Error fetching movies:', error);
@@ -20,7 +22,7 @@ function Homepage() {
         };
         getRandomMovies();
         console.log(movies)
-    }, []); // Empty dependency array to run only once
+    }, [apiURL]); // Empty dependency array to run only once
 
     return (
         <div className="container">

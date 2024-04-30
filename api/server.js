@@ -9,10 +9,12 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit')
 
+
 // Routers
 const apiRouter = require('./routes/api/v1/index');
 const userRouter = require('./routes/api/v1/users');
 const watchlistRouter = require('./routes/api/v1/watchlist');
+const passport = require('passport');
 
 // App initialization
 const app = express();
@@ -22,8 +24,8 @@ require('config/passport');
 
 // Configure the rate limiter
 const limiter = rateLimit({
-    windowMs: 5*60*1000,
-    max: 100,
+    windowMs: 15*60*1000,
+    max: 1000,
     standardHeaders: true,
     legacyHeaders: false
 })
@@ -47,7 +49,7 @@ app.use(limiter);
 
 if(process.env.NODE_ENV === 'production'){
     app.use(cors({
-        origin: ""
+        origin: "https://movie-app-signup.uc.r.appspot.com"
     }));
 } else {
     app.use(cors());
